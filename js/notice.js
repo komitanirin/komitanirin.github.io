@@ -1,11 +1,11 @@
 (function () {
   // ===== 在这里修改通知内容 =====
-    var NOTICE = {
+  var NOTICE = {
     id: 'notice-2026-12-14',
     title: '讣告',
     // 每个字符串是一段；以 ">" 开头的段落会显示为引用样式
     paragraphs: [
-      '十二月十一日，网站作者komi离开人世。',
+      '十二月十一日，作者komi离开人世。',
       '前些日子我收到其亲属的联系，希望我出席他的葬礼，对于komi的死我十分震惊，但作为他博客的读者，这样的结局似乎也是情理之中。我不曾说过鼓励的话语安慰于他，只希望他遵循自己的意志一以贯之。',
       '不要后退！就此决一胜负。是我曾经赠予他的一具格言，在收拾和整理komi的遗作时，发现了这句话写在了他完成的小说《眩光》中，委实是我至上的荣幸，是最美好的礼物，在此我坚信他贯彻了自己的意志，尊重他义无反顾选择了这样的结局。',
       '葬礼上人影寥寥，气氛冷清。亲属哀痛之中，似乎也夹杂着难以言说的愤怒。依照komi的遗嘱，我获得了瞻仰遗体的许可。这是我第一次与他相见——长久以来，我们不过是书信与邮件往还的笔友。没想到，第一次竟也成了最后一次。',
@@ -25,19 +25,23 @@
     return p.charAt(0) === '>'
       ? '<blockquote>' + p.slice(1) + '</blockquote>'
       : '<p>' + p + '</p>';
-  })
+  }).join('');
   // ==============================
 
-  var KEY = 'notice_closed_' + NOTICE.id;
+  // 目标文章路径（不含 root，不含 #more）
+  var TARGET = '2026/12/26/生挽歌/';
 
-    function isHome() {
+  function isTarget() {
     var root = window.NOTICE_ROOT || '/';
-    var path = location.pathname;
-    return path === root || path === root + 'index.html';
+    // 中文路径会被浏览器编码成 %E7%94%9F...，先解码再比较
+    var path = decodeURIComponent(location.pathname)
+      .replace(/index\.html$/, '');
+    if (path.slice(-1) !== '/') path += '/';
+    return path === root + TARGET;
   }
 
   function show() {
-    if (!isHome() || document.querySelector('.notice-mask')) return;
+    if (!isTarget() || document.querySelector('.notice-mask')) return;
 
     var mask = document.createElement('div');
     mask.className = 'notice-mask';
